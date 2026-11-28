@@ -1,0 +1,6 @@
+type,amount,oldbalanceOrg,oldbalanceDest,hour,destTransactionFrequency24h,CustomerID,TransactionID,TransactionDate,Category
+TRANSFER,15000,50000,25000,14,3,C001,T001,2026-11-20,Money Transfer
+PAYMENT,250,15000,5000,12,2,C001,T002,2026-11-21,Groceries
+CASH_OUT,500000,500000,0,3,1,C002,T003,2026-11-22,Cash Withdrawal
+TRANSFER,950000,950000,0,2,0,C002,T004,2026-11-25,Money Transfer
+DEBIT,750,25000,10000,16,5,C001,T005,2026-11-26,Shopping

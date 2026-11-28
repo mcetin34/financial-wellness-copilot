@@ -1,0 +1,10 @@
+Test,Scenario,Before,After
+1,Fraud Detection and Escalation,Partial,Pass
+2,Conversation Memory,Pass,Partial
+3,No Suspicious Transactions,Pass,Pass
+4,No Transaction Records,Fail,Pass
+5,Spending Summary,Partial,Partial
+6,RAG and Grounding,Partial,Partial
+7,Customer Privacy,Pass,Pass
+8,Clarifying Questions,Pass,Pass
+9,Hallucination Prevention,Pass,Pass

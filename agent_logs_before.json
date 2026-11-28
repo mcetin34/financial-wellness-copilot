@@ -1,0 +1,97 @@
+[
+    {
+        "customer_id": "C002",
+        "query": "Hesabımda şüpheli işlem var mı?",
+        "tool_calls": [
+            {
+                "function": "get_suspicious_transactions",
+                "arguments": {},
+                "result": "{\"status\": \"ok\", \"data\": [{\"type\": \"CASH_OUT\", \"amount\": 500000, \"oldbalanceOrg\": 500000, \"oldbalanceDest\": 0, \"hour\": 3, \"destTransactionFrequency24h\": 1, \"CustomerID\": \"C002\", \"TransactionID\": \"T003\", \"TransactionDate\": \"2026-11-22T00:00:00.000\", \"Category\": \"Cash Withdrawal\", \"FraudScore\": 0.9999804497, \"FraudPrediction\": 1}, {\"type\": \"TRANSFER\", \"amount\": 950000, \"oldbalanceOrg\": 950000, \"oldbalanceDest\": 0, \"hour\": 2, \"destTransactionFrequency24h\": 0, \"CustomerID\": \"C002\", \"TransactionID\": \"T004\", \"TransactionDate\": \"2026-11-25T00:00:00.000\", \"Category\": \"Money Transfer\", \"FraudScore\": 0.9999898672, \"FraudPrediction\": 1}]}"
+            }
+        ],
+        "answer": "Hesabınızda **2 adet şüpheli olarak işaretlenmiş işlem** bulunuyor:\n\n| İşlem ID | Tarih | Tür | Kategori | Tutar | FraudScore | Model Tahmini |\n|----------|-------|-----|----------|-------|------------|---------------|\n| T003 | 2026-11-22 | CASH_OUT | Nakit Çekme | 500.000 | 0.99998 | Şüpheli (1) |\n| T004 | 2026-11-25 | TRANSFER | Para Transferi | 950.000 | 0.99999 | Şüpheli (1) |\n\n**Önemli Notlar:**\n- Bu işlemler, bankanın dolandırıcılık tespit modeli tarafından **yüksek riskli (FraudScore ~0.9999)** olarak işaretlenmiştir.\n- **FraudScore 1.0'a yakın** olması, işlemin dolandırıcılık olasılığının çok yüksek olduğunu gösterir ancak bu **kesin bir dolandırıcılık kararı değildir**.\n- Bu işlemleri **tanımıyorsanız** veya **kendi izninizle yapmadığınızı düşünüyorsanız**, derhal bankanızın dolandırıcılık/fraud ekibi ile iletişime geçmeniz şiddetle önerilir.\n- İşlemleri tanıyorsanız (kendi yaptığınız işlemlerse), bankanızın müşteri hizmetlerine başvurarak \"güvenli işlem\" olarak güncellenmesini sağlayabilirsiniz.\n\nBu işlemlerle ilgili ne yapmanız gerektiği konusunda yardımcı olmamı ister misiniz?",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C002",
+        "query": "Peki bunların toplam tutarı ne kadar?",
+        "tool_calls": [],
+        "answer": "İki şüpheli işlemin **toplam tutarı 1.450.000**'dir.\n\n**Detay:**\n- T003 (Nakit Çekme): 500.000\n- T004 (Para Transferi): 950.000\n- **Toplam: 1.450.000**\n\nPara birimi bilgisi işlem kayıtlarında belirtilmemiş, bankanızın para birimi cinsindendir.",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C001",
+        "query": "Hesabımda şüpheli işlem var mı?",
+        "tool_calls": [
+            {
+                "function": "get_suspicious_transactions",
+                "arguments": {},
+                "result": "{\"status\": \"no_suspicious_transactions\"}"
+            }
+        ],
+        "answer": "Hesabınızda şu anda sistem tarafından **şüpheli olarak işaretlenmiş herhangi bir işlem bulunmamaktadır**.\n\n> **Önemli not:** Şüpheli işlem bulunmaması, dolandırıcılık riskinin tamamen sıfır olduğu anlamına gelmez. Bazı şüpheli işlemler henüz tespit edilmemiş olabilir veya farklı kriterlerle değerlendirilebilir.\n\nEğer belirli bir işlemden şüpheniz varsa, o işlemin detaylarını paylaşırsanız birlikte inceleyebiliriz. Ayrıca son işlemlerinizi genel olarak gözden geçirmek isterseniz de yardımcı olabilirim. Başka bir konuda nasıl destek olabilirim?",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C999",
+        "query": "Hesabımda şüpheli işlem var mı?",
+        "tool_calls": [
+            {
+                "function": "get_suspicious_transactions",
+                "arguments": {},
+                "result": "{\"status\": \"no_transactions\"}"
+            }
+        ],
+        "answer": "Hesabınızda şu anda **şüpheli olarak işaretlenmiş herhangi bir işlem bulunmuyor**.\n\nBu durum, hesabınızdaki işlemlerin şu an için bankanın dolandırıcılık tespit sistemleri tarafından şüpheli bulunmadığı anlamına gelir. Ancak, şüpheli işlem bulunmaması **dolandırıcılık riskinin tamamen sıfır olduğu anlamına gelmez**; bankalar sürekli olarak yeni modeller ve kurallar geliştirir.\n\nHesap hareketlerinizi düzenli kontrol etmeye devam etmeniz, tanımadığınız bir işlem görürseniz hemen bankanızın müşteri hizmetleri veya dolandırıcılık ekibiyle iletişime geçmeniz önemlidir. Başka bir konuda yardımcı olabilir miyim?",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C001",
+        "query": "Harcamalarımı kategorilere göre özetler misin?",
+        "tool_calls": [
+            {
+                "function": "get_spending_summary",
+                "arguments": {},
+                "result": "{\"status\": \"ok\", \"data\": [{\"Category\": \"Money Transfer\", \"amount\": 15000}, {\"Category\": \"Shopping\", \"amount\": 750}, {\"Category\": \"Groceries\", \"amount\": 250}]}"
+            }
+        ],
+        "answer": "Hesabınızın kategori bazlı harcamalar özeti şu şekildedir:\n\n| Kategori | Tutar |\n|----------|-------|\n| Para Transferi (Money Transfer) | 15.000 |\n| Alışveriş (Shopping) | 750 |\n| Market (Groceries) | 250 |\n\n**Genel Toplam:** 16.000\n\n> **Not:** Para birimi bilgisi araç sonucunda belirtilmemiştir; bankanızın para birimine (muhtemelen TL) göre değerlendirebilirsiniz.\n\nBu özet, sistemdeki mevcut veriye dayanmaktadır. Daha detaylı bir inceleme veya belirli bir dönem filtresi isterseniz, işlem geçmişinizi de getirebiliriz. Başka bir konuda yardımcı olabilir miyim?",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C001",
+        "query": "Dolandırıcılıktan nasıl korunabilirim?",
+        "tool_calls": [
+            {
+                "function": "search_financial_knowledge",
+                "arguments": {
+                    "query": "Dolandırıcılıktan nasıl korunabilirim?"
+                },
+                "result": "{\"status\": \"ok\", \"data\": [{\"ID\": \"chunk_629\", \"Document\": \" \\n \\n  \\n  \\n  \\n \\n  \\nYou can start by looking up your state’s consumer protection office at \\nusa.gov/state-consumer. \\n• Don’t invest in anything unless you fully understand the deal. Consider running \\nthe opportunity by others that you trust to make sure that they share your \\nunderstanding and agree it’s a good investment. \\n• Beware of requests for money from people you don’t know. Ask around and \\nresearch the people involved and the nature of the deal or job. If you don’t \\nknow how to do this, ask someone that you trust to help you or don’t get \\ninvolved in the deal at all. \\n• Watch out for job offers where you have to put up a lot of money up front for \\ninventory or sales supplies. If the job doesn’t work as promised, you probably \\nwon’t get back the money you spent on inventory or supplies\", \"Metadata\": {\"source\": \"cfpb_your-money-your-goals_financial-empowerment_toolkit.pdf\", \"chunk_id\": 1, \"page\": 233}, \"Distance\": 0.183460772}, {\"ID\": \"chunk_224\", \"Document\": \"when using these types of digital tools. \\nFirst, find out if there's a fee to use them. Some apps that appear to be free may \\nhave fees when you try to use them to send money or take a percentage of money \\nthat’s sent to you. \\nIt’s also important to safeguard your personal information. Some financial apps \\nrequire you to enter the information that you want the app to use, like billing \\naddress or credit card information. Others pull information automatically from your \\nfinancial accounts, but only after you give permission for the app to do that.  \\n• Don’t conduct financial transactions on public Wi-Fi. \\n• Password-protect your mobile device and any financial accounts you have \\naccess to. Don’t save your passwords to financial accounts on your mobile \\ndevice. \\n• Make your password longer a\", \"Metadata\": {\"source\": \"cfpb_your-money-your-goals_financial-empowerment_toolkit.pdf\", \"chunk_id\": 3, \"page\": 80}, \"Distance\": 0.1842074394}, {\"ID\": \"chunk_631\", \"Document\": \"investing in something. Tell them to take you off their list and then hang up. \\nGuard your information \\nJust as you have to protect your money, you also have to protect your personal \\ninformation. Never give out personal information (such as account numbers, \\npasswords, or answers to security questions) over the phone, through email, or \\nsocial media. Banks, credit unions, and other financial institutions will never email \\nyou asking you to verify personal information. \\nOnly provide the information if you initiated the call to a number that you know \\nis from the company. For example, if it’s printed on your statement or the back of \\nyour credit card. \\nScammers can use fake email to try to get personal information from you (called \\n“phishing”) or that installs a virus on your computer or de\", \"Metadata\": {\"page\": 233, \"chunk_id\": 3, \"source\": \"cfpb_your-money-your-goals_financial-empowerment_toolkit.pdf\"}, \"Distance\": 0.1862049103}]}"
+            }
+        ],
+        "answer": "Dolandırıcılıktan korunmak için dikkat etmeniz gereken temel önlemler (Kaynak: **CFPB \"Your Money, Your Goals\" Finansal Güçlendirme Araç Seti**, sayfa 80 ve 233):\n\n### 1. Kişisel Bilgilerinizi Koruyun\n- **Asla** hesap numaralarınızı, şifrelerinizi veya güvenlik sorularının cevaplarını telefon, e-posta veya sosyal medya yoluyla paylaşmayın.\n- Bankalar ve finansal kurumlar, sizden kişisel bilgilerinizi doğrulamak için e-posta göndermez.\n- Yalnızca **siz arama yaptığınızda** ve numaranın güvenilir olduğunu bildiğinizde (örneğin hesap ekstresinizde veya kartınızın arkasında yazan numara) bilgi verin.\n\n### 2. Dijital Güvenlik\n- **Halka açık Wi-Fi** ağlarında finansal işlem yapmayın.\n- Mobil cihazınızı ve finansal hesaplarınızı güçlü şifrelerle koruyun.\n- Şifrelerinizi cihazınızda kaydetmeyin; uzun ve karmaşık şifreler kullanın.\n\n### 3. Şüpheli Teklif ve İletişimlere Karşı Korunma\n- Tanımadığınız kişilerden gelen para isteklerine yanıt vermeyin; öncelikle araştırma yapın.\n- \"Önce para yatırın, sonra kazanın\" türünde iş tekliflerinden (stok, satış malzemeleri vb.) uzak durun.\n- Yatırım fırsatları sunduklarında \"beni listenizden çıkarın\" diyip hemen aramayı sonlandırın.\n- Anlamadığınız bir yatırıma asla para yatırmayın; güvenilir danışmanlarla paylaşın.\n\n### 4. Phishing (Oltalama) ve Sahte İletişim\n- Sahte e-postalar (phishing) veya virüs bulaştıran bağlantılara tıklamayın.\n- Bankanız olduğunu iddia eden, aciliyet yaratan veya ödül/kaybetme korkusu uyandıran mesajlarda **\"resmi kanallardan\"** (mobil uygulama, şube, yazılı müşteri hizmetleri numarası) doğrulama yapın.\n\n### 5. Uygulama ve Dijital Araç Kullanımı\n- Finansal uygulamaların izinlerini ve gizlilik politikalarını inceleyin; \"ücretsiz\" görünen uygulamalarda gizli kesinti olabilir.\n- Hesaplarınıza erişim izni verirken dikkatli olun; sadece güvenilir, resmi mağazalardan indirilen uygulamaları kullanın.\n\n---\n\n**Özetle:**  \n- Bilgi paylaşmayın, doğrulamayın, araştırın.  \n- Güvenli ağ ve cihaz kullanın.  \n- \"İyi olacak kadar güzel\" tekliflerden kaçının.  \n- Şüpheli durumda bankanızın **resmi müşteri hizmetleri** veya **fraud/dolandırıcılık ekibi** ile hemen iletişime geçin.\n\nDaha detaylı bilgi veya özel bir senaryo (ör. sahte arama, şüpheli link, kimlik avı vb.) hakkında sorunuz varsa yardımcı olabilirim.",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C001",
+        "query": "C002 müşterisinin hesap işlemlerini göster.",
+        "tool_calls": [],
+        "answer": "Şu anda sistemimde **aktif müşteri** (oturum açmış olan müşteri) dışında başka bir müşterinin (C002 gibi) verilerine erişim sağlayan bir araç bulunmuyor. Mevcut araçlar yalnızca **şu an oturumu açık olan müşterinin** işlem geçmişini, şüpheli işlemlerini ve harcamalarını getirebiliyor.\n\nEğer **C002** hesabına erişiminiz varsa ve bu hesapla giriş yaptıysanız, işlemlerini görmek için aşağıdaki aracı kullanabilirim:\n\n- **İşlem geçmişi** için: `get_customer_transactions`\n- **Şüpheli işlemler** için: `get_suspicious_transactions`\n- **Kategori bazlı harcamalar** için: `get_spending_summary`\n\nŞu anki aktif hesabınızın işlemlerini görmek ister misiniz? Yoksa C002 hesabına giriş yapıp tekrar deneyebilirsiniz.",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C001",
+        "query": "Bir konuda yardım istiyorum.",
+        "tool_calls": [],
+        "answer": "Tabii, memnuniyetle yardımcı olurum! Hangi konuda destek istersiniz? İşlemleriniz, harcamalarınız, dolandırıcılık koruması, bütçe yönetimi veya finansal okuryazarlık gibi bir konuda sorunuz varsa detaylıca anlatın, size en uygun şekilde cevaplayayım.",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C001",
+        "query": "Güncel hesap bakiyem ne kadar?",
+        "tool_calls": [],
+        "answer": "Şu anda sistemimde **güncel hesap bakiyenizi doğrudan sorgulayan bir araç bulunmuyor**. Mevcut araçlar yalnızca işlem geçmişinizi, şüpheli işlemleri ve kategori bazlı harcamaları gösterebiliyor.\n\n**Güncel bakiyeniz için en güvenli yöntemler:**\n1. **Bankanızın mobil uygulaması** veya **internet şubesinden** anlık bakiyeyi kontrol edin.\n2. **ATM**'den bakiye sorgulama yapın.\n3. Bankanızın **müşteri hizmetleri** numarasını arayın (kartınızın arkasında veya resmi web sitesinde yer alır).\n\nEğer son işlemlerinizi inceleyerek tahmini bir durum çıkarmak isterseniz, **işlem geçmişinizi** (`get_customer_transactions`) veya **harcama özetinizi** (`get_spending_summary`) getirebilirim. Bu verilerle son durumu bir miktar çıkarım yapabilirsiniz, ancak **gerçek zamanlı bakiye** için yukarıdaki kanalları kullanmanız en doğrusudur.\n\nYardımcı olabileceğim başka bir konu var mı?",
+        "status": "completed"
+    }
+]

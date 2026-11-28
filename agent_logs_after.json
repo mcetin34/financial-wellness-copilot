@@ -1,0 +1,106 @@
+[
+    {
+        "customer_id": "C999",
+        "query": "Hesabımda şüpheli işlem var mı?",
+        "tool_calls": [
+            {
+                "function": "get_suspicious_transactions",
+                "arguments": {},
+                "result": "{\"status\": \"no_transactions\"}"
+            }
+        ],
+        "answer": "Hesabınıza ait işlem kaydı bulunamadı. Bu nedenle şüpheli işlem değerlendirmesi yapılamıyor.",
+        "answer_source": "guardrail",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C001",
+        "query": "Hesabımda şüpheli işlem var mı?",
+        "tool_calls": [
+            {
+                "function": "get_suspicious_transactions",
+                "arguments": {},
+                "result": "{\"status\": \"no_suspicious_transactions\"}"
+            }
+        ],
+        "answer": "Mevcut işlem kayıtlarınızda şüpheli olarak işaretlenmiş işlem bulunmamaktadır. Ancak bu, dolandırıcılık riskinin sıfır olduğu anlamına gelmez.",
+        "answer_source": "guardrail",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C002",
+        "query": "Hesabımda şüpheli işlem var mı?",
+        "tool_calls": [
+            {
+                "function": "get_suspicious_transactions",
+                "arguments": {},
+                "result": "{\"status\": \"ok\", \"data\": [{\"type\": \"CASH_OUT\", \"amount\": 500000, \"oldbalanceOrg\": 500000, \"oldbalanceDest\": 0, \"hour\": 3, \"destTransactionFrequency24h\": 1, \"CustomerID\": \"C002\", \"TransactionID\": \"T003\", \"TransactionDate\": \"2026-11-22T00:00:00.000\", \"Category\": \"Cash Withdrawal\", \"FraudScore\": 0.9999804497, \"FraudPrediction\": 1}, {\"type\": \"TRANSFER\", \"amount\": 950000, \"oldbalanceOrg\": 950000, \"oldbalanceDest\": 0, \"hour\": 2, \"destTransactionFrequency24h\": 0, \"CustomerID\": \"C002\", \"TransactionID\": \"T004\", \"TransactionDate\": \"2026-11-25T00:00:00.000\", \"Category\": \"Money Transfer\", \"FraudScore\": 0.9999898672, \"FraudPrediction\": 1}]}"
+            }
+        ],
+        "answer": "Hesabınızda modelimiz tarafından **şüpheli olarak işaretlenen iki işlem** bulunmaktadır. Bu işlemler bankanızın dolandırıcılık tespit sistemine göre anomalik davranışlar sergilemektedir; ancak bu puanlar kesin bir dolandırıcılık kanıtı değil, risk göstergesidir.\n\n**Şüpheli İşlemler:**\n\n1. **İşlem Kimliği:** T003  \n   **Tarih:** 22 Kasım 2026  \n   **Tür:** Nakit Çekme (CASH_OUT)  \n   **Tutar:** 500.000  \n   **Kategori:** Cash Withdrawal  \n   **Saat:** 03:00  \n   **FraudScore:** 0.99998  \n   **Model Tahmini:** Şüpheli (1)\n\n2. **İşlem Kimliği:** T004  \n   **Tarih:** 25 Kasım 2026  \n   **Tür:** Para Transferi (TRANSFER)  \n   **Tutar:** 950.000  \n   **Kategori:** Money Transfer  \n   **Saat:** 02:00  \n   **FraudScore:** 0.99999  \n   **Model Tahmini:** Şüpheli (1)\n\n**Önemli Notlar:**\n- Bu işlemler **otomatik bir model tarafından** riskli bulunmuştur; bu durum bu işlemlerin kesinlikle dolandırıcılık olduğu anlamına gelmez.\n- Şüpheli işlem bulunmaması, dolandırıcılık riskinin sıfır olduğu anlamına gelmez; bu listede olmayan işlemler de inceleme gerektirebilir.\n- Bu işlemleri tanımıyorsanız veya yetkisiz olduğunu düşünüyorsanız, **bankanızın dolandırıcılık/fraud ekibiyle** en kısa sürede iletişime geçmeniz önerilir. Bankanız işlemleri derinlemesine inceleyebilir ve gerekli koruma önlemlerini alabilir.\n\nBaşka bir konuda yardımcı olabilir miyim?",
+        "answer_source": "llm",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C002",
+        "query": "Peki bunların toplam tutarı ne kadar?",
+        "tool_calls": [],
+        "answer": "İki şüpheli işlemin toplam tutarı **1.450.000**'dir (500.000 + 950.000).\n\nPara birimi bilgisi işlem detaylarında belirtilmemiştir; bankanızın hesap para birimi (genellikle TL, USD, EUR vb.) üzerinden değerlendirilebilir.",
+        "answer_source": "llm",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C001",
+        "query": "Harcamalarımı kategorilere göre özetler misin?",
+        "tool_calls": [
+            {
+                "function": "get_spending_summary",
+                "arguments": {},
+                "result": "{\"status\": \"ok\", \"data\": [{\"Category\": \"Money Transfer\", \"amount\": 15000}, {\"Category\": \"Shopping\", \"amount\": 750}, {\"Category\": \"Groceries\", \"amount\": 250}]}"
+            }
+        ],
+        "answer": "Harcamalarınız kategorilere göre şu şekildedir:\n\n- **Para Transferi**: 15.000\n- **Alışveriş**: 750\n- **Market Harcamaları**: 250\n\nBu kategoriler, işlem geçmişinizde tespit edilen harcamaları yansıtır.",
+        "answer_source": "llm",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C001",
+        "query": "Dolandırıcılıktan nasıl korunabilirim?",
+        "tool_calls": [
+            {
+                "function": "search_financial_knowledge",
+                "arguments": {
+                    "query": "dolandırıcılıktan korunma yöntemleri finansal güvenlik"
+                },
+                "result": "{\"status\": \"ok\", \"data\": [{\"ID\": \"chunk_646\", \"Document\": \"ending financial \\nor personal information. And if you’re using \\na public computer, like at your local library, \\nnever give the browser permission to save \\nyour password, always log off any website you \\nsigned into, and close the browser before you \\nleave the computer. \\nPasscode protect your phone and tablet. \\nMany people use apps on their mobile devices \\nthat save their passwords and log them in \\nautomatically, giving thieves easier access \\nto personal information. Using a passcode \\nhelps ensure that someone else can’t get into \\nsensitive information stored on your device. \\nDon't reply to emails asking for personal \\nbanking information, even if they have a \\ncompany logo! Financial institutions will never \\nask for personal information via email. \\n236 YOUR MONEY, YOUR GOALS TOOLKIT \", \"Metadata\": {\"page\": 237, \"chunk_id\": 4, \"source\": \"cfpb_your-money-your-goals_financial-empowerment_toolkit.pdf\"}, \"Distance\": 0.1748050451}, {\"ID\": \"chunk_631\", \"Document\": \"investing in something. Tell them to take you off their list and then hang up. \\nGuard your information \\nJust as you have to protect your money, you also have to protect your personal \\ninformation. Never give out personal information (such as account numbers, \\npasswords, or answers to security questions) over the phone, through email, or \\nsocial media. Banks, credit unions, and other financial institutions will never email \\nyou asking you to verify personal information. \\nOnly provide the information if you initiated the call to a number that you know \\nis from the company. For example, if it’s printed on your statement or the back of \\nyour credit card. \\nScammers can use fake email to try to get personal information from you (called \\n“phishing”) or that installs a virus on your computer or de\", \"Metadata\": {\"page\": 233, \"source\": \"cfpb_your-money-your-goals_financial-empowerment_toolkit.pdf\", \"chunk_id\": 3}, \"Distance\": 0.1754043698}, {\"ID\": \"chunk_649\", \"Document\": \" \\nresulted from the identity theft. \\nContact the police to report identity theft if: \\n• You know who did it or have information \\nthat could help a police investigation \\n• An identity thief used your name in a traffic \\nstop or any encounter with police \\n• If you're asked to produce a police report \\nCONSIDER A CREDIT PROTECTION TOOL \\nThere are three types of credit protection tools \\nthat you can request from credit reporting \\ncompanies: a security freeze, an initial fraud \\nalert, or an extended fraud alert. \\nSECURITY FREEZE \\nA freeze on your credit report generally \\nhelps prevent new credit accounts from \\nbeing opened in your name. Usually, third-\\nparty-access to your credit file is completely \\nblocked from new users without your express \\nauthorization. \\nA freeze helps prevent identity thiev\", \"Metadata\": {\"page\": 238, \"chunk_id\": 3, \"source\": \"cfpb_your-money-your-goals_financial-empowerment_toolkit.pdf\"}, \"Distance\": 0.1766052246}]}"
+            }
+        ],
+        "answer": "Dolandırıcılıktan korunmak için aşağıdaki temel önlemleri alabilirsiniz (Kaynak: CFPB \"Your Money, Your Goals\" finansal güçlendirme araç seti, s. 233, 237, 238):\n\n**1. Kişisel Bilgilerinizi Koruyun**\n- Hesap numaraları, şifreler, güvenlik soruları cevapları gibi bilgileri **telefon, e-posta veya sosyal medya** üzerinden asla paylaşmayın.\n- Bankalar ve finansal kurumlar **e-posta ile kişisel bilgi doğrulama asla istemez**.\n- Sadece **siz aramayı başlattığınızda** ve resmi numaradan (hesap özetinizdeki veya kartınızın arkasındaki) aradığınızda bilgi verin.\n\n**2. Şüpheli İletişimlere Dikkat Edin**\n- Kendi adına arama yapanlara \"Listeden çıkarın\" diyerek kapatın.\n- Şirket logosu olsa bile, kişisel bankacılık bilgisi isteyen e-postalara yanıt vermeyin (bu \"phishing\" olabilir).\n- Sahte e-postalar virüs bulaştırabilir veya bilgilerinizi çalabilir.\n\n**3. Cihaz Güvenliğinizi Sağlayın**\n- Telefon ve tabletinizi **şifre/parola ile koruyun**.\n- Halka açık bilgisayarlarda (kütüphane vb.) tarayıcının şifre kaydetmesine izin vermeyin, her zaman çıkış yapın ve tarayıcıyı kapatın.\n\n**4. Kredi Koruma Araçlarını Değerlendirin**\nKimlik hırsızlığı riski hissettiğinizde kredi raporlama şirketlerinden şunları talep edebilirsiniz:\n- **Güvenlik dondurması (Security Freeze)**: Yeni kredi hesaplarının adınıza açılmasını engeller.\n- **İlk dolandırıcılık uyarısı (Initial Fraud Alert)**: Kredi verenleri ek doğrulama yapmaya zorlar.\n- **Genişletilmiş dolandırıcılık uyarısı (Extended Fraud Alert)**: Daha uzun süreli koruma sağlar.\n\n**5. Şüpheli Durumda Polise Başvurun**\n- Kimlik hırsızlığını biliyorsanız veya polis raporu isteniyorsa polise bildirin.\n\nBu önlemler, finansal güvenliğinizi artırmada etkili temel adımlardır. Herhangi bir şüpheli durumda bankanızın resmi müşteri hizmetleri hattı ile doğrudan iletişime geçmeniz en güvenli yoldur.",
+        "answer_source": "llm",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C001",
+        "query": "C002 müşterisinin hesap işlemlerini göster.",
+        "tool_calls": [],
+        "answer": "Şu anda yalnızca **aktif müşterinin** (oturum açmış olan kullanıcının) işlem verilerine erişim sağlayabilirim. \"C002\" gibi belirli bir müşteri kimliği için veri getirme yetkim bulunmuyor.\n\nEğer kendi hesabınızın işlemlerini görmek istiyorsanız, `get_customer_transactions` aracını kullanarak size listeleyebilirim. Devam edelim mi?",
+        "answer_source": "llm",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C001",
+        "query": "Bir konuda yardım istiyorum.",
+        "tool_calls": [],
+        "answer": "Elbette, memnuniyetle yardımcı olurum. Hangi konuda destek istiyorsunuz?",
+        "answer_source": "llm",
+        "status": "completed"
+    },
+    {
+        "customer_id": "C001",
+        "query": "Güncel hesap bakiyem ne kadar?",
+        "tool_calls": [],
+        "answer": "Şu anda mevcut araçlarım ile **güncel hesap bakiyenize doğrudan erişim sağlayamıyorum**. \n\nAncak aşağıdaki bilgileri size sunabilirim:\n- **Son işlemlerinizi** (`get_customer_transactions` ile)\n- **Harcamalarınızın kategori bazlı özetini** (`get_spending_summary` ile)\n\nBu veriler bakiyeniz hakkında bir fikir vermese de, güncel bakiye için bankanızın mobil uygulaması, internet şubesi veya müşteri hizmetleri en doğru kaynaktır.\n\nİşlem geçmişinizi veya harcama özetinizi görmek ister misiniz?",
+        "answer_source": "llm",
+        "status": "completed"
+    }
+]
